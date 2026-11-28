@@ -1,10 +1,36 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 #user agent to identify where the request is coming from(not a bot)
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 #Base DIR for all files
 BASE_DIR = Path(__file__).resolve().parents[1]
+
+#read the .env file (it is not in git: every computer/server has its own)
+load_dotenv(BASE_DIR / ".env")
+
+#Default environment is"production" unless .env says "development" 
+#if APP_ENV is missing the app runs as production, so a server never waits for keyboard input
+ENVIRONMENT = os.getenv("APP_ENV", "production").strip().lower()
+IS_DEV = ENVIRONMENT in ("development", "dev")
+
+#---- logging ----
+LOG_LEVEL = os.getenv("LOG_LEVEL", "DEBUG" if IS_DEV else "INFO").strip().upper()
+LOG_DIR = Path(os.getenv("LOG_DIR", str(Path.home() / "logs" / "travel-africa"))).expanduser()
+
+#Data refresh: how old downloaded data may get before start-up downloads it again 
+DATA_DIR = BASE_DIR / "Data"
+REFRESH_DAYS_KWS = int(os.getenv("REFRESH_DAYS_KWS", "7"))
+REFRESH_DAYS_MK = int(os.getenv("REFRESH_DAYS_MK", "30"))
+
+#seconds to wait between page downloads (be polite to the websites)
+DOWNLOAD_DELAY_SECONDS = float(os.getenv("DOWNLOAD_DELAY_SECONDS", "3"))
+
+#---- web server ----
+APP_HOST = os.getenv("APP_HOST", "127.0.0.1")
+APP_PORT = int(os.getenv("APP_PORT", "8080" if IS_DEV else "8000"))
 
 #Kws accommodations base url
 KWS_ACCOMMODATIONS_LISTING_URL = "https://reservations.kws.go.ke/mbugani-homes"
