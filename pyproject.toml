@@ -15,8 +15,16 @@ dependencies = [
     "openai>=3.42.0",
     "pandas>=2.3.3",
     "pathlib>=1.0.1",
+    "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "sentence-transformers>=6.1.0",
     "typing>=3.10.0.0",
     "uvicorn>=0.54.0",
 ]
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
